@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches Brevet – Histoire-Géo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hist: #c0392b;
+    --hist-light: #fdecea;
+    --hist-mid: #e74c3c;
+    --geo: #1a6b3a;
+    --geo-light: #e8f5ee;
+    --geo-mid: #27ae60;
+    --dark: #1a1a2e;
+    --ink: #2c2c3e;
+    --paper: #faf9f6;
+    --gold: #d4a017;
+    --border: #e0ddd6;
+    --shadow: 0 4px 20px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    opacity: 0.7;
+    position: relative;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    background: var(--dark);
+    padding: 0 2rem 0;
+    border-bottom: 3px solid var(--border);
+  }
+  .tab-btn {
+    padding: 0.8rem 2.2rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    border-radius: 8px 8px 0 0;
+    margin: 0 4px;
+  }
+  .tab-btn.hist {
+    background: var(--hist-light);
+    color: var(--hist);
+  }
+  .tab-btn.hist.active, .tab-btn.hist:hover {
+    background: var(--hist);
+    color: white;
+  }
+  .tab-btn.geo {
+    background: var(--geo-light);
+    color: var(--geo);
+  }
+  .tab-btn.geo.active, .tab-btn.geo:hover {
+    background: var(--geo);
+    color: white;
+  }
+
+  /* CONTENT */
+  .content-area {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* CHAPTER CARD */
+  .chapter {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.8rem;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .hist .chapter-header { background: var(--hist); }
+  .geo .chapter-header { background: var(--geo); }
+  .chapter-header:hover { opacity: 0.92; }
+
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.5);
+    min-width: 2.2rem;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white;
+    flex: 1;
+    line-height: 1.3;
+  }
+  .chapter-toggle {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.3rem;
+    transition: transform 0.25s;
+  }
+  .chapter.open .chapter-toggle { transform: rotate(180deg); }
+
+  .chapter-body {
+    display: none;
+    padding: 1.5rem;
+    animation: fadeIn 0.2s ease;
+  }
+  .chapter.open .chapter-body { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* SECTIONS IN CARD */
+  .section {
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .section-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hist .section-title { color: var(--hist); }
+  .geo .section-title { color: var(--geo); }
+
+  ul.points {
+    list-style: none;
+    padding: 0;
+  }
+  ul.points li {
+    padding: 0.28rem 0 0.28rem 1.2rem;
+    position: relative;
+    line-height: 1.55;
+    font-size: 0.96rem;
+  }
+  ul.points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    top: 0.35rem;
+  }
+  .hist ul.points li::before { color: var(--hist-mid); }
+  .geo ul.points li::before { color: var(--geo-mid); }
+
+  /* DATES */
+  .dates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.6rem;
+  }
+  .date-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border);
+  }
+  .date-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    min-width: 70px;
+  }
+  .hist .date-label { color: var(--hist); }
+  .geo .date-label { color: var(--geo); }
+  .date-desc { font-size: 0.88rem; line-height: 1.4; color: #444; }
+
+  /* VOC */
+  .voc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.7rem;
+  }
+  .voc-item {
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .voc-term {
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 0.2rem;
+  }
+  .hist .voc-term { color: var(--hist); }
+  .geo .voc-term { color: var(--geo); }
+  .voc-def { font-size: 0.86rem; color: #555; line-height: 1.4; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    border-radius: 8px;
+    padding: 0.8rem 1.1rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .hist .highlight { background: var(--hist-light); border-left: 4px solid var(--hist); }
+  .geo .highlight { background: var(--geo-light); border-left: 4px solid var(--geo); }
+
+  /* LEGEND */
+  .legend {
+    background: #fffbf0;
+    border: 1px solid #e8d88a;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    color: #7a6000;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.7rem; }
+    .tab-btn { padding: 0.7rem 1.2rem; font-size: 0.88rem; }
+    .dates-grid, .voc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Fiches Brevet — Histoire-Géographie</h1>
+  <p>Toutes les notions essentielles à maîtriser</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn hist active" onclick="showPanel('hist')">⚔️ Histoire</button>
+  <button class="tab-btn geo" onclick="showPanel('geo')">🗺️ Géographie</button>
+</div>
+
+<div class="content-area">
+
+  <!-- ==================== HISTOIRE ==================== -->
+  <div id="panel-hist" class="panel hist active">
+
+    <div class="legend">⚡ Clique sur chaque chapitre pour l'ouvrir / fermer</div>
+
+    <!-- CH1 -->
+    <div class="chapter hist" id="ch1">
+      <div class="chapter-header" onclick="toggle('ch1')">
+        <span class="chapter-num">1</span>
+        <span class="chapter-title">La Première Guerre Mondiale (1914-1918)</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">⚔️ Les alliances en 1914</div>
+          <ul class="points">
+            <li><strong>Triple Entente :</strong> France + Royaume-Uni + Russie</li>
+            <li><strong>Triple Alliance (Triplice) :</strong> Allemagne + Autriche-Hongrie + Italie (jusqu'en 1915)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📌 Les deux phases de la guerre</div>
+          <ul class="points">
+            <li><strong>Guerre de mouvement :</strong> phase offensive, déplacements de troupes</li>
+            <li><strong>Guerre de position (tranchées) :</strong> phase défensive, les soldats creusent des tranchées</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">💀 La Bataille de Verdun (fév.–déc. 1916)</div>
+          <div class="highlight">Symbole de la violence de masse : des centaines de milliers de morts, sans vainqueur décisif</div>
+          <ul class="points">
+            <li>Armée allemande lance une offensive massive (2 millions d'obus le 1er jour)</li>
+            <li>Conditions de vie : froid, faim, boue, poux, cadavres, manque d'hygiène</li>
+            <li>Armes : obus, mitrailleuses, gaz, mines, lance-flammes</li>
+            <li>Les soldats français sont appelés <strong>« les Poilus »</strong></li>
+            <li>Résultat : centaines de milliers de morts, aucun vainqueur clair</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">1914–1918</span><span class="date-desc">Première Guerre mondiale</span></div>
+            <div class="date-item"><span class="date-label">Fév.–Déc. 1916</span><span class="date-desc">Bataille de Verdun</span></div>
+            <div class="date-item"><span class="date-label">11 nov. 1918</span><span class="date-desc">Armistice</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH2 -->
+    <div class="chapter hist" id="ch2">
+      <div class="chapter-header" onclick="toggle('ch2')">
+        <span class="chapter-num">2</span>
+        <span class="chapter-title">Les Régimes Totalitaires : URSS de Staline & Allemagne nazie</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🔴 L'URSS de Staline (1924–1953)</div>
+          <ul class="points">
+            <li><strong>Plans quinquennaux :</strong> objectifs de production imposés sur 5 ans à chaque entreprise</li>
+            <li><strong>Collectivisation :</strong> terres privées → propriété de l'État (kolkhozes & sovkhozes)</li>
+            <li>En 1940 : l'URSS est la 3ème puissance industrielle mondiale</li>
+            <li>1932-33 : famine en Ukraine → 6 millions de morts</li>
+            <li><strong>Propagande :</strong> culte de la personnalité (Staline = « petit père des peuples »), contrôle radio/cinéma/presse</li>
+            <li><strong>NKVD :</strong> police politique, torture, déportations dans le goulag (Sibérie)</li>
+            <li><strong>Grande Terreur (1936–1938) :</strong> 1 600 000 condamnations, 700 000 exécutions</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">⚫ L'Allemagne nazie (1933–1945)</div>
+          <ul class="points">
+            <li>30 jan. 1933 : Hitler nommé chancelier par Hindenburg</li>
+            <li>Suppression des libertés, des syndicats, des partis politiques</li>
+            <li>Régime totalitaire, raciste et antisémite</li>
+            <li><strong>Lois de Nuremberg :</strong> exclusion des Juifs de la vie publique</li>
+            <li>Propagande massive : Goebbels, radio, affiches, jeunesse hitlérienne</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">Totalitarisme</div><div class="voc-def">Régime qui contrôle tous les aspects de la vie (politique, économique, sociale, culturelle)</div></div>
+            <div class="voc-item"><div class="voc-term">Goulag</div><div class="voc-def">Camps de travaux forcés soviétiques en Sibérie</div></div>
+            <div class="voc-item"><div class="voc-term">Kolkhoze</div><div class="voc-def">Ferme collective soviétique (terres, outils, bétail en commun)</div></div>
+            <div class="voc-item"><div class="voc-term">Antisémitisme</div><div class="voc-def">Hostilité et discrimination envers les Juifs</div></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">1924–1953</span><span class="date-desc">Staline au pouvoir</span></div>
+            <div class="date-item"><span class="date-label">1937–1938</span><span class="date-desc">Grande Terreur stalinienne</span></div>
+            <div class="date-item"><span class="date-label">1933–1945</span><span class="date-desc">Hitler au pouvoir</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH3 -->
+    <div class="chapter hist" id="ch3">
+      <div class="chapter-header" onclick="toggle('ch3')">
+        <span class="chapter-num">3</span>
+        <span class="chapter-title">La Seconde Guerre Mondiale — Une guerre d'anéantissement</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">⚔️ La bataille de Stalingrad</div>
+          <ul class="points">
+            <li>Ville sur la rive ouest de la Volga, au sud-ouest de l'URSS</li>
+            <li><strong>Août–nov. 1942 :</strong> VIe armée allemande (Paulus) assiège et bombarde la ville</li>
+            <li><strong>Nov. 1942 :</strong> contre-attaque soviétique (général Joukov), encerclement des Allemands</li>
+            <li><strong>2 fév. 1943 :</strong> capitulation allemande</li>
+            <li>Bilan : ~2 millions de pertes (URSS : 1,1 million ; Allemagne : 800 000)</li>
+            <li>Les Allemands appellent ça la « guerre des rats »</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">⚰️ Auschwitz-Birkenau — Un camp d'extermination</div>
+          <ul class="points">
+            <li>Situé au sud-ouest de la Pologne</li>
+            <li>Déportés acheminés en trains de marchandises</li>
+            <li>Chambres à gaz (Zyklon B), puis crématoires</li>
+            <li>Faisait partie de la « Solution finale » nazie</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📊 Bilan de la 2de Guerre mondiale</div>
+          <div class="highlight">50 à 60 millions de morts — civils et militaires confondus</div>
+          <ul class="points">
+            <li>Bombardements de villes, déportations, travail obligatoire</li>
+            <li>Destructions massives d'infrastructures, villes, usines</li>
+            <li>Société traumatisée par les camps & la bombe atomique</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">1939–1945</span><span class="date-desc">Seconde Guerre mondiale</span></div>
+            <div class="date-item"><span class="date-label">8 mai 1945</span><span class="date-desc">Capitulation de l'Allemagne</span></div>
+            <div class="date-item"><span class="date-label">6 & 9 août 1945</span><span class="date-desc">Bombes atomiques sur Hiroshima et Nagasaki</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH4 -->
+    <div class="chapter hist" id="ch4">
+      <div class="chapter-header" onclick="toggle('ch4')">
+        <span class="chapter-num">4</span>
+        <span class="chapter-title">La France sous l'Occupation — Vichy, Résistance, Collaboration</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🏛️ Le Régime de Vichy (1940–1944)</div>
+          <ul class="points">
+            <li>22 juin 1940 : armistice signé par le maréchal Pétain</li>
+            <li>10 juillet 1940 : Pétain reçoit les pleins pouvoirs → dictature</li>
+            <li>Devise : <strong>Travail – Famille – Patrie</strong> (remplace Liberté-Égalité-Fraternité)</li>
+            <li>Suppression libertés, syndicats, partis politiques</li>
+            <li>La France est divisée : zone occupée (nord) et zone libre (sud, Vichy)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🤝 La Collaboration</div>
+          <ul class="points">
+            <li>Oct. 1940 : rencontre Hitler–Pétain à Montoire</li>
+            <li>Production française envoyée en Allemagne (acier, avions…)</li>
+            <li><strong>STO (1943) :</strong> Service du travail obligatoire, civils envoyés en Allemagne</li>
+            <li><strong>La Milice :</strong> police française aidant la Gestapo (~30 000 membres)</li>
+            <li><strong>LVF :</strong> Légions de volontaires français combattant dans l'armée allemande</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">⭐ L'Antisémitisme de Vichy</div>
+          <ul class="points">
+            <li>Oct. 1940 : loi antisémite → Juifs exclus des postes publics et militaires</li>
+            <li>Juin 1941 : port obligatoire de l'étoile jaune</li>
+            <li><strong>Rafle du Vél'd'Hiv :</strong> arrestation massive de Juifs à Paris</li>
+            <li>Camps d'internement (Drancy) avant déportation vers les camps de la mort</li>
+            <li>Bilan : ~80 000 Juifs déportés de France</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">✊ La Résistance</div>
+          <ul class="points">
+            <li>18 juin 1940 : appel du Général de Gaulle (radio BBC)</li>
+            <li>1943 : Jean Moulin fonde le <strong>CNR</strong> (Conseil National de la Résistance)</li>
+            <li>Libération en 1944, de Gaulle prend la tête du GPRF</li>
+            <li>Programme du CNR : vote des femmes (1944), Sécurité sociale (1945)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">18 juin 1940</span><span class="date-desc">Appel du Général de Gaulle</span></div>
+            <div class="date-item"><span class="date-label">1940–1944</span><span class="date-desc">Régime de Vichy</span></div>
+            <div class="date-item"><span class="date-label">1943</span><span class="date-desc">Création du CNR par Jean Moulin</span></div>
+            <div class="date-item"><span class="date-label">1944</span><span class="date-desc">Libération, droit de vote pour les femmes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH5 -->
+    <div class="chapter hist" id="ch5">
+      <div class="chapter-header" onclick="toggle('ch5')">
+        <span class="chapter-num">5</span>
+        <span class="chapter-title">La Guerre Froide (1947–1991)</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🌍 Un monde bipolaire</div>
+          <ul class="points">
+            <li>2 blocs opposés : <strong>bloc occidental</strong> (USA, OTAN, 1949) et <strong>bloc soviétique</strong> (URSS, Pacte de Varsovie, 1955)</li>
+            <li>Churchill parle d'un <strong>« rideau de fer »</strong> séparant l'Europe</li>
+            <li>Pas de guerre directe, mais tensions constantes</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🧱 Berlin — Au cœur de la guerre froide</div>
+          <ul class="points">
+            <li>Juin 1948 : blocus de Berlin-Ouest par l'URSS → pont aérien américain</li>
+            <li>Mai 1949 : Soviétiques lèvent le blocus</li>
+            <li>1949 : 2 États allemands : <strong>RFA</strong> (Ouest, alliée USA) et <strong>RDA</strong> (Est, contrôlée URSS)</li>
+            <li>Nuit du 12 au 13 août 1961 : construction du <strong>mur de Berlin</strong></li>
+            <li>1963 : discours Kennedy à Berlin : <em>« Ich bin ein Berliner »</em></li>
+            <li><strong>9 novembre 1989 :</strong> chute du mur de Berlin</li>
+            <li>Octobre 1990 : réunification de l'Allemagne</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">💣 Crises majeures</div>
+          <ul class="points">
+            <li><strong>Guerre de Corée (1950–1953) :</strong> Nord communiste vs Sud allié des USA, armistice en 1953</li>
+            <li><strong>Crise de Cuba (oct. 1962) :</strong> missiles soviétiques à Cuba → Kennedy impose un embargo → Khrouchtchev retire les missiles → début de la coexistence pacifique</li>
+            <li><strong>Euromissiles (fin des années 70) :</strong> nouvelles tensions</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">1947–1991</span><span class="date-desc">Guerre froide</span></div>
+            <div class="date-item"><span class="date-label">1961–1989</span><span class="date-desc">Mur de Berlin</span></div>
+            <div class="date-item"><span class="date-label">Oct. 1962</span><span class="date-desc">Crise de Cuba</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH6 -->
+    <div class="chapter hist" id="ch6">
+      <div class="chapter-header" onclick="toggle('ch6')">
+        <span class="chapter-num">6</span>
+        <span class="chapter-title">La Construction Européenne</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🤝 Pourquoi coopérer ?</div>
+          <ul class="points">
+            <li>Éviter une nouvelle guerre franco-allemande</li>
+            <li>Relever l'économie européenne après-guerre</li>
+            <li>Rivaliser avec les USA et l'URSS</li>
+            <li>Se protéger de la menace soviétique</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📜 Les grandes étapes</div>
+          <ul class="points">
+            <li>1950 : Robert Schuman & Jean Monnet proposent une organisation commune</li>
+            <li>1951 : création de la <strong>CECA</strong> (France, RFA, Belgique, Pays-Bas, Luxembourg, Italie)</li>
+            <li>25 mars 1957 : <strong>Traité de Rome</strong> → fondation de la <strong>CEE</strong></li>
+            <li>Marché commun : suppression des barrières douanières, libre circulation des biens, capitaux, personnes</li>
+            <li>1962 : <strong>PAC</strong> (Politique Agricole Commune)</li>
+            <li>1973+ : élargissements successifs (Royaume-Uni…)</li>
+            <li>2004 : adhésion des PECO (pays d'Europe centrale et orientale)</li>
+            <li>1992 : <strong>Traité de Maastricht</strong> → CEE devient l'<strong>UE</strong>, citoyenneté européenne</li>
+            <li>2002 : mise en circulation de l'<strong>euro</strong></li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">⚠️ Défis actuels</div>
+          <ul class="points">
+            <li>2005 : euroscepticisme → France vote NON au référendum sur la Constitution européenne</li>
+            <li>2008 : crise financière dans la zone euro (Grèce)</li>
+            <li>Juin 2016 : <strong>Brexit</strong> → Royaume-Uni vote pour quitter l'UE</li>
+            <li>Gestion des migrations contestée</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire clé</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">CECA</div><div class="voc-def">Communauté Européenne du Charbon et de l'Acier (1951)</div></div>
+            <div class="voc-item"><div class="voc-term">CEE</div><div class="voc-def">Communauté Économique Européenne (1957)</div></div>
+            <div class="voc-item"><div class="voc-term">UE</div><div class="voc-def">Union Européenne (depuis le Traité de Maastricht, 1992)</div></div>
+            <div class="voc-item"><div class="voc-term">Euroscepticisme</div><div class="voc-def">Sentiment hostile ou de doute envers l'utilité de l'UE</div></div>
+            <div class="voc-item"><div class="voc-term">Élargissement</div><div class="voc-def">Adhésion de nouveaux États membres à l'UE</div></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">1957</span><span class="date-desc">Traité de Rome (CEE)</span></div>
+            <div class="date-item"><span class="date-label">1992</span><span class="date-desc">Traité de Maastricht (UE)</span></div>
+            <div class="date-item"><span class="date-label">2002</span><span class="date-desc">L'euro entre en circulation</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH7 -->
+    <div class="chapter hist" id="ch7">
+      <div class="chapter-header" onclick="toggle('ch7')">
+        <span class="chapter-num">7</span>
+        <span class="chapter-title">La Décolonisation — L'indépendance de l'Algérie</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🌍 Contexte favorable à la décolonisation</div>
+          <ul class="points">
+            <li>Affaiblissement des puissances coloniales (France & Royaume-Uni épuisés après la guerre)</li>
+            <li>Essor des mouvements nationalistes (Gandhi en Inde, Ho Chi Minh en Indochine, Bourguiba en Tunisie)</li>
+            <li>USA et URSS favorables à la décolonisation</li>
+            <li>La Charte de l'ONU (1945) garantit le droit des peuples à disposer d'eux-mêmes</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🇩🇿 La guerre d'Algérie (1954–1962)</div>
+          <div class="highlight">8 ans de guerre — 25 000 soldats français et 141 000 Algériens tués</div>
+          <ul class="points">
+            <li>Nov. 1954 : le <strong>FLN</strong> (Front de Libération Nationale) déclenche des attentats</li>
+            <li>La France refuse l'indépendance : « L'Algérie, c'est la France »</li>
+            <li>Violences dans les deux camps : tortures, exécutions sommaires, attentats</li>
+            <li>1958 : De Gaulle s'oriente vers l'autodétermination</li>
+            <li><strong>OAS :</strong> organisation armée pour garder l'Algérie française</li>
+            <li>Mars 1962 : <strong>Accords d'Évian</strong> → cessez-le-feu</li>
+            <li>Juillet 1962 : Algérie indépendante</li>
+            <li>Les <strong>pieds-noirs</strong> (colons français) rentrent massivement en France</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">Nov. 1954</span><span class="date-desc">Début de la guerre d'Algérie (attentats FLN)</span></div>
+            <div class="date-item"><span class="date-label">Mars 1962</span><span class="date-desc">Accords d'Évian</span></div>
+            <div class="date-item"><span class="date-label">Juil. 1962</span><span class="date-desc">Indépendance de l'Algérie</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH8 -->
+    <div class="chapter hist" id="ch8">
+      <div class="chapter-header" onclick="toggle('ch8')">
+        <span class="chapter-num">8</span>
+        <span class="chapter-title">Le Monde depuis 1989 — Conflits et terrorisme</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🌐 Après la chute du mur : 1989–2001</div>
+          <ul class="points">
+            <li>1989–1991 : effondrement des régimes communistes en Europe de l'Est</li>
+            <li>1991 : disparition de l'URSS → 15 nouveaux États (Russie, Ukraine, Lituanie…)</li>
+            <li>Les USA deviennent <strong>l'unique superpuissance</strong> mondiale (domination militaire, économique, culturelle)</li>
+            <li>Rôle de « gendarme du monde » : présence sur tous les continents</li>
+            <li><strong>Guerre du Golfe (1990–91) :</strong> libération du Koweït envahi par l'Irak de Saddam Hussein</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">💥 Guerres civiles et génocides</div>
+          <ul class="points">
+            <li>Yougoslavie : 1991–1999</li>
+            <li>Rwanda 1994 : génocide (Hutus contre Tutsis) → 800 000 victimes</li>
+            <li>Moyen-Orient : conflit israélo-palestinien, région riche en pétrole</li>
+            <li>Causes : ethniques, religieuses, territoriales, économiques</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">💣 Le 11 Septembre 2001</div>
+          <div class="highlight">Les attentats du 11 septembre remettent en cause la puissance américaine et inaugurent l'ère du terrorisme islamiste mondial</div>
+          <ul class="points">
+            <li>Al-Qaïda (Ben Laden) : 4 avions détournés</li>
+            <li>Twin Towers (New York) + Pentagone (Washington)</li>
+            <li>~3 000 morts</li>
+            <li>Conséquences : guerre en Afghanistan, Irak, montée des tensions islamophobes</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📅 Dates clés</div>
+          <div class="dates-grid">
+            <div class="date-item"><span class="date-label">1991</span><span class="date-desc">Dissolution de l'URSS</span></div>
+            <div class="date-item"><span class="date-label">1994</span><span class="date-desc">Génocide au Rwanda</span></div>
+            <div class="date-item"><span class="date-label">11 sept. 2001</span><span class="date-desc">Attentats islamistes aux États-Unis</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-hist -->
+
+  <!-- ==================== GÉO ==================== -->
+  <div id="panel-geo" class="panel geo">
+
+    <div class="legend">⚡ Clique sur chaque chapitre pour l'ouvrir / fermer</div>
+
+    <!-- GEO CH1 -->
+    <div class="chapter geo" id="gch1">
+      <div class="chapter-header" onclick="toggle('gch1')">
+        <span class="chapter-num">1</span>
+        <span class="chapter-title">Les Aires Urbaines — Ex. Lyon</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🏙️ Composition d'une aire urbaine</div>
+          <ul class="points">
+            <li><strong>Centre-ville</strong> : pôle principal</li>
+            <li><strong>Banlieues</strong> : zones proches du centre</li>
+            <li><strong>Couronne périurbaine</strong> : zone rurale autour de l'agglomération</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📈 Croissance de Lyon</div>
+          <ul class="points">
+            <li>Localisée en Centre-Est, région Auvergne-Rhône-Alpes</li>
+            <li>1954 : 930 000 hab. → 2015 : 2,6 millions</li>
+            <li>Couronne périurbaine : 15 km du centre en 1990 → 40–45 km aujourd'hui</li>
+            <li>Éloignement du centre : raisons financières (loyers élevés) et qualité de vie (verdure, calme)</li>
+            <li>Conséquence : allongement des trajets domicile-travail (<strong>migrations pendulaires</strong>)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🌟 Lyon, métropole internationale</div>
+          <ul class="points">
+            <li><strong>La Part-Dieu :</strong> 2e pôle français d'activités tertiaires (45 000 salariés)</li>
+            <li><strong>Lyon Confluence :</strong> nouveau quartier en expansion</li>
+            <li>Pôle scientifique mondial (Lyonbiopôle – santé)</li>
+            <li>Carrefour multimodal : gare TGV, aéroport international, autoroutes</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire clé</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">Aire urbaine</div><div class="voc-def">Espace composé d'une ville-centre, de ses banlieues et d'une couronne périurbaine</div></div>
+            <div class="voc-item"><div class="voc-term">Étalement urbain</div><div class="voc-def">Expansion des constructions urbaines en milieu rural</div></div>
+            <div class="voc-item"><div class="voc-term">Migrations pendulaires</div><div class="voc-def">Déplacements quotidiens domicile–travail</div></div>
+            <div class="voc-item"><div class="voc-term">Métropolisation</div><div class="voc-def">Concentration des populations et activités dans les grandes métropoles</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GEO CH2 -->
+    <div class="chapter geo" id="gch2">
+      <div class="chapter-header" onclick="toggle('gch2')">
+        <span class="chapter-num">2</span>
+        <span class="chapter-title">Les Espaces Productifs — Agriculture & Industrie</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🍷 Le vignoble bordelais</div>
+          <ul class="points">
+            <li>Situé en Gironde (Nouvelle-Aquitaine), près de l'Atlantique</li>
+            <li>Facteurs favorables : climat océanique (doux, humide), sols argile-calcaire-sable</li>
+            <li>87% de vins rouges, grande qualité (AOC)</li>
+            <li>Viticulteur = chef d'entreprise (gestion, comptabilité, marketing, mondialisation)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🌱 Évolutions de l'agriculture française</div>
+          <ul class="points">
+            <li>France = 1er pays agricole de l'UE</li>
+            <li>La <strong>PAC</strong> a permis la modernisation (mécanisation, engrais, irrigation)</li>
+            <li>Agriculture productiviste : pollution eau & sols, risques sanitaires, disparition des petites exploitations</li>
+            <li>Seulement 3% de la population active est agriculteur</li>
+            <li>Vers le développement durable : labels AOC/AOP, agriculture bio, traçabilité</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">✈️ Toulouse — Les hautes technologies</div>
+          <ul class="points">
+            <li>Toulouse en Occitanie, près des Pyrénées</li>
+            <li>Activités : aéronautique, aérospatiale, électronique, informatique, pharmacie</li>
+            <li>Grandes entreprises : Airbus, Matra, Alcatel…</li>
+            <li>Pôle mondial grâce au cluster <strong>Aerospace Valley</strong></li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">AOC / AOP</div><div class="voc-def">Labels de qualité garantissant l'origine et les méthodes de production</div></div>
+            <div class="voc-item"><div class="voc-term">PAC</div><div class="voc-def">Politique Agricole Commune de l'UE</div></div>
+            <div class="voc-item"><div class="voc-term">Agriculture productiviste</div><div class="voc-def">Agriculture intensive maximisant les rendements</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GEO CH3 -->
+    <div class="chapter geo" id="gch3">
+      <div class="chapter-header" onclick="toggle('gch3')">
+        <span class="chapter-num">3</span>
+        <span class="chapter-title">Les Espaces de Faible Densité — Les Cévennes</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">📊 Définition</div>
+          <ul class="points">
+            <li>Espace de faible densité : moins de 30 hab./km² (INSEE)</li>
+            <li>42% du territoire national = faible densité</li>
+            <li>Seulement 6,5% de la population y vit</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🏔️ Les Cévennes</div>
+          <ul class="points">
+            <li>Situées au sud du Massif Central, Sud-Est de la France</li>
+            <li>Proche du littoral méditerranéen</li>
+            <li>Densité : moins de 10 hab./km² dans certaines zones</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">Espace de faible densité</div><div class="voc-def">Moins de 30 habitants par km²</div></div>
+            <div class="voc-item"><div class="voc-term">Tourisme vert</div><div class="voc-def">Tourisme centré sur la découverte de la nature</div></div>
+            <div class="voc-item"><div class="voc-term">Néoruraux</div><div class="voc-def">Habitants d'origine urbaine venus s'installer en zone rurale</div></div>
+            <div class="voc-item"><div class="voc-term">Diagonale des faibles densités</div><div class="voc-def">Zone qui s'étend du Nord-Est (Ardennes) au Sud-Ouest (Landes) avec peu de population</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GEO CH4 -->
+    <div class="chapter geo" id="gch4">
+      <div class="chapter-header" onclick="toggle('gch4')">
+        <span class="chapter-num">4</span>
+        <span class="chapter-title">Aménager le Territoire — LGV et Inégalités</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🚄 La LGV Sud-Europe-Atlantique</div>
+          <ul class="points">
+            <li>Nouveau tracé : Tours → Bordeaux (Paris-Bordeaux = 2h au lieu de 3h)</li>
+            <li>Financement : LISEA privé (49%) + État & collectivités (38%) + Réseau ferré (13%)</li>
+            <li><strong>Arguments pour :</strong> emplois, compétitivité des territoires, baisse des émissions CO₂</li>
+            <li><strong>Arguments contre :</strong> coût élevé (8 milliards €), dégradation paysages, 4 830 ha de terres agricoles perdus</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🗺️ Organisation du territoire français</div>
+          <ul class="points">
+            <li>Réseaux de transport : ferroviaire, routier, fluvial, maritime, aérien</li>
+            <li>Les LGV, autoroutes et aéroports convergent vers <strong>Paris</strong> (forme en étoile)</li>
+            <li>Axe majeur : Lille – Paris – Lyon – Marseille</li>
+            <li>La France intégrée à l'Europe par des ouvertures terrestres, portuaires, aéroportuaires</li>
+            <li>Déséquilibres : certains espaces restent à l'écart (faible densité)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">Territoire</div><div class="voc-def">Espace vécu et approprié par ses habitants</div></div>
+            <div class="voc-item"><div class="voc-term">LGV</div><div class="voc-def">Ligne à Grande Vitesse</div></div>
+            <div class="voc-item"><div class="voc-term">ZRR</div><div class="voc-def">Zone de Revitalisation Rurale : politique pour dynamiser les espaces ruraux en difficulté</div></div>
+            <div class="voc-item"><div class="voc-term">Politique d'aménagement</div><div class="voc-def">Ensemble des actions pour réduire les inégalités entre territoires</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GEO CH5 -->
+    <div class="chapter geo" id="gch5">
+      <div class="chapter-header" onclick="toggle('gch5')">
+        <span class="chapter-num">5</span>
+        <span class="chapter-title">Les Territoires Ultramarins Français</span>
+        <span class="chapter-toggle">▼</span>
+      </div>
+      <div class="chapter-body">
+        <div class="section">
+          <div class="section-title">🌏 Présentation</div>
+          <ul class="points">
+            <li>Territoires situés en dehors du continent européen, répartis sur tous les océans</li>
+            <li><strong>5 DROM</strong> : Départements et Régions d'Outre-Mer (Martinique, Guadeloupe, Guyane, Réunion, Mayotte)</li>
+            <li><strong>5 COM</strong> : Collectivités d'Outre-Mer</li>
+            <li>3 statuts particuliers (TAAF, Nouvelle-Calédonie, Clipperton)</li>
+            <li>La France possède la <strong>2e ZEE mondiale</strong> grâce à ces territoires (11 millions km²)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">⚠️ Contraintes</div>
+          <ul class="points">
+            <li>Éloignement de la métropole → isolement</li>
+            <li>Insularité (îles) et reliefs accidentés</li>
+            <li>Faible intégration avec les pays voisins (60% des échanges avec la métropole)</li>
+            <li>Risques naturels fréquents : cyclones, séismes, volcans, tsunamis</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">🌿 Atouts</div>
+          <ul class="points">
+            <li>Biodiversité exceptionnelle : forêt amazonienne, lagons, récifs coralliens</li>
+            <li>Paysages magnifiques (tourisme)</li>
+            <li>Ressources naturelles : or, nickel, fruits tropicaux</li>
+            <li>ZEE de plus de 11 millions de km² → pêche, ressources sous-marines</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">💰 Situation socio-économique</div>
+          <ul class="points">
+            <li>Retard économique et social par rapport à la métropole</li>
+            <li>Îlots de richesse relative dans leur environnement régional → flux migratoires</li>
+            <li>La Guyane : 90% couverte par la forêt amazonienne (seul territoire non insulaire)</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">📖 Vocabulaire</div>
+          <div class="voc-grid">
+            <div class="voc-item"><div class="voc-term">DROM</div><div class="voc-def">Département et Région d'Outre-Mer (pleinement intégrés à l'UE)</div></div>
+            <div class="voc-item"><div class="voc-term">ZEE</div><div class="voc-def">Zone Économique Exclusive : 200 milles nautiques autour d'un territoire</div></div>
+            <div class="voc-item"><div class="voc-term">Insularité</div><div class="voc-def">Fait d'être sur une île, isolement géographique</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-geo -->
+
+</div><!-- /content-area -->
+
+<script>
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggle(id) {
+  const ch = document.getElementById(id);
+  ch.classList.toggle('open');
+}
+
+// Open first chapter of each panel by default
+document.getElementById('ch1').classList.add('open');
+document.getElementById('gch1').classList.add('open');
+</script>
+</body>
+</html>
